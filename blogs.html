@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Innovosight Blogs | Think. Innovate. Transform</title>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-top">
+            <div class="logo">
+                <a href="/">
+                    <img src="/icons/logo.svg" alt="" />
+                </a>
+            </div>
+
+            <button>
+                <a target="_blank" href="https://calendly.com/innovosight/30min">Book a call</a>
+            </button>
+
+            <!-- Hamburger (RIGHT SIDE) -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="header-bottom" id="mobileMenu">
+            <ul>
+                <li>
+                    <a href="/#hero">Home</a>
+                </li>
+                <li>
+                    <a href="/#blogs">Blogs</a>
+                </li>
+                <li>
+                    <a href="/#advisory">Advisory</a>
+                </li>
+                <li>
+                    <a href="/#faqs">Faq’s</a>
+                </li>
+                <li>
+                    <a href="/#about">About Us</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <section class="blogs blogs-page" id="blogs">
+        <div class="blogs-text container">
+            <div class="blogs-page-header">
+                <h2>Blogs</h2>
+
+                <div class="blog-filters">
+
+                    <button type="button" class="filter-btn active" data-filter="all">
+                        All
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="banking">
+                        Banking Innovation
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="ai">
+                        Artificial Intelligence
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="design">
+                        Design & Innovation
+                    </button>
+
+                </div>
+            </div>
+            <div class="blogs-elems">
+
+                <!-- Video Card 1 -->
+                <div class="b-elem" data-category="banking">
+                    <div class="b-elem-top">
+
+                        <video class="blog-video" poster="./assets/b1.png" preload="none" playsinline>
+                            <source src="./assets/video1.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="blog-type">
+                            <img src="./icons/v-white.svg" alt="">
+                            <span>Video</span>
+                        </div>
+
+                        <button type="button" class="video-play" aria-label="Play video">
+                            <img src="./icons/v-red.svg" alt="">
+                        </button>
+
+                    </div>
+
+                    <div class="b-elem-bottom">
+                        <h4>BANKING INNOVATION</h4>
+                        <h3>How Agents Work in Redefine the Banking Ops in Modern Banking.</h3>
+                        <span class="blog-meta">Jan 10, 2026 | 10 min read</span>
+                    </div>
+                </div>
+
+                <!-- Video Card 2 -->
+                <div class="b-elem" data-category="ai">
+                    <div class="b-elem-top">
+
+                        <video class="blog-video" poster="./assets/b2.png" preload="none" playsinline>
+                            <source src="./assets/video2.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="blog-type">
+                            <img src="./icons/v-white.svg" alt="">
+                            <span>Video</span>
+                        </div>
+
+                        <button type="button" class="video-play" aria-label="Play video">
+                            <img src="./icons/v-red.svg" alt="">
+                        </button>
+
+                    </div>
+
+                    <div class="b-elem-bottom">
+                        <h4>ARTIFICIAL INTELLIGENCE</h4>
+                        <h3>How AI Play Important Role in Helping the Businesses Today.</h3>
+                        <span class="blog-meta">Jan 10, 2026 | 10 min read</span>
+                    </div>
+                </div>
+
+                <!-- Video Card 3 -->
+                <div class="b-elem" data-category="design">
+                    <div class="b-elem-top">
+
+                        <video class="blog-video" poster="./assets/b3.png" preload="none" playsinline>
+                            <source src="./assets/video3.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="blog-type">
+                            <img src="./icons/v-white.svg" alt="">
+                            <span>Video</span>
+                        </div>
+
+                        <button type="button" class="video-play" aria-label="Play video">
+                            <img src="./icons/v-red.svg" alt="">
+                        </button>
+
+                    </div>
+
+                    <div class="b-elem-bottom">
+                        <h4>DESIGN & INNOVATION</h4>
+                        <h3>Design Play an Important Part in Modernizing Todays Banking.</h3>
+                        <span class="blog-meta">Jan 10, 2026 | 10 min read</span>
+                    </div>
+                </div>
+
+                <!-- Blog Card 1 -->
+                <div class="b-elem" data-category="banking">
+                    <div class="b-elem-top">
+
+                        <img src="./assets/b1.png" alt="Banking Innovation">
+
+                        <div class="blog-type">
+                            <img src="./icons/blog.svg" alt="">
+                            <span>Blog</span>
+                        </div>
+
+                    </div>
+
+                    <div class="b-elem-bottom">
+                        <h4>BANKING INNOVATION</h4>
+                        <h3>How Agents Work in Redefine the Banking Ops in Modern Banking.</h3>
+                        <span class="blog-meta">Jan 10, 2026 | 10 min read</span>
+                    </div>
+                </div>
+
+                <!-- Blog Card 2 -->
+                <div class="b-elem" data-category="ai">
+                    <div class="b-elem-top">
+
+                        <img src="./assets/b2.png" alt="Artificial Intelligence">
+
+                        <div class="blog-type">
+                            <img src="./icons/blog.svg" alt="">
+                            <span>Blog</span>
+                        </div>
+
+                    </div>
+
+                    <div class="b-elem-bottom">
+                        <h4>ARTIFICIAL INTELLIGENCE</h4>
+                        <h3>How AI Play Important Role in Helping the Businesses Today.</h3>
+                        <span class="blog-meta">Jan 10, 2026 | 10 min read</span>
+                    </div>
+                </div>
+
+                <!-- Blog Card 3 -->
+                <div class="b-elem" data-category="design">
+                    <div class="b-elem-top">
+
+                        <img src="./assets/b3.png" alt="Design and Innovation">
+
+                        <div class="blog-type">
+                            <img src="./icons/blog.svg" alt="">
+                            <span>Blog</span>
+                        </div>
+
+                    </div>
+
+                    <div class="b-elem-bottom">
+                        <h4>DESIGN & INNOVATION</h4>
+                        <h3>Design Play an Important Part in Modernizing Todays Banking.</h3>
+                        <span class="blog-meta">Jan 10, 2026 | 10 min read</span>
+                    </div>
+                </div>
+                <!-- Video Card 1 -->
+                <div class="b-elem" data-category="banking">
+                    <div class="b-elem-top">
+
+                        <video class="blog-video" poster="./assets/b1.png" preload="none" playsinline>
+                            <source src="./assets/video1.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="blog-type">
+                            <img src="./icons/v-white.svg" alt="">
+                            <span>Video</span>
+                        </div>
+
+                        <button type="button" class="video-play" aria-label="Play video">
+                            <img src="./icons/v-red.svg" alt="">
+                        </button>
+
+                    </div>
+
+                    <div class="b-elem-bottom">
+                        <h4>BANKING INNOVATION</h4>
+                        <h3>How Agents Work in Redefine the Banking Ops in Modern Banking.</h3>
+                        <span class="blog-meta">Jan 10, 2026 | 10 min read</span>
+                    </div>
+                </div>
+
+                <!-- Video Card 2 -->
+                <div class="b-elem" data-category="ai">
+                    <div class="b-elem-top">
+
+                        <video class="blog-video" poster="./assets/b2.png" preload="none" playsinline>
+                            <source src="./assets/video2.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="blog-type">
+                            <img src="./icons/v-white.svg" alt="">
+                            <span>Video</span>
+                        </div>
+
+                        <button type="button" class="video-play" aria-label="Play video">
+                            <img src="./icons/v-red.svg" alt="">
+                        </button>
+
+                    </div>
+
+                    <div class="b-elem-bottom">
+                        <h4>ARTIFICIAL INTELLIGENCE</h4>
+                        <h3>How AI Play Important Role in Helping the Businesses Today.</h3>
+                        <span class="blog-meta">Jan 10, 2026 | 10 min read</span>
+                    </div>
+                </div>
+
+                <!-- Video Card 3 -->
+                <div class="b-elem" data-category="design">
+                    <div class="b-elem-top">
+
+                        <video class="blog-video" poster="./assets/b3.png" preload="none" playsinline>
+                            <source src="./assets/video3.mp4" type="video/mp4">
+                        </video>
+
+                        <div class="blog-type">
+                            <img src="./icons/v-white.svg" alt="">
+                            <span>Video</span>
+                        </div>
+
+                        <button type="button" class="video-play" aria-label="Play video">
+                            <img src="./icons/v-red.svg" alt="">
+                        </button>
+
+                    </div>
+
+                    <div class="b-elem-bottom">
+                        <h4>DESIGN & INNOVATION</h4>
+                        <h3>Design Play an Important Part in Modernizing Todays Banking.</h3>
+                        <span class="blog-meta">Jan 10, 2026 | 10 min read</span>
+                    </div>
+                </div>
+
+                <!-- Blog Card 1 -->
+                <div class="b-elem" data-category="banking">
+                    <div class="b-elem-top">
+
+                        <img src="./assets/b1.png" alt="Banking Innovation">
+
+                        <div class="blog-type">
+                            <img src="./icons/blog.svg" alt="">
+                            <span>Blog</span>
+                        </div>
+
+                    </div>
+
+                    <div class="b-elem-bottom">
+                        <h4>BANKING INNOVATION</h4>
+                        <h3>How Agents Work in Redefine the Banking Ops in Modern Banking.</h3>
+                        <span class="blog-meta">Jan 10, 2026 | 10 min read</span>
+                    </div>
+                </div>
+
+                <!-- Blog Card 2 -->
+                <div class="b-elem" data-category="ai">
+                    <div class="b-elem-top">
+
+                        <img src="./assets/b2.png" alt="Artificial Intelligence">
+
+                        <div class="blog-type">
+                            <img src="./icons/blog.svg" alt="">
+                            <span>Blog</span>
+                        </div>
+
+                    </div>
+
+                    <div class="b-elem-bottom">
+                        <h4>ARTIFICIAL INTELLIGENCE</h4>
+                        <h3>How AI Play Important Role in Helping the Businesses Today.</h3>
+                        <span class="blog-meta">Jan 10, 2026 | 10 min read</span>
+                    </div>
+                </div>
+
+                <!-- Blog Card 3 -->
+                <div class="b-elem" data-category="design">
+                    <div class="b-elem-top">
+
+                        <img src="./assets/b3.png" alt="Design and Innovation">
+
+                        <div class="blog-type">
+                            <img src="./icons/blog.svg" alt="">
+                            <span>Blog</span>
+                        </div>
+
+                    </div>
+
+                    <div class="b-elem-bottom">
+                        <h4>DESIGN & INNOVATION</h4>
+                        <h3>Design Play an Important Part in Modernizing Todays Banking.</h3>
+                        <span class="blog-meta">Jan 10, 2026 | 10 min read</span>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-sec">
+        <div class="cta-content container">
+            <h2>Subscribe to <span>Newsletter</span></h2>
+            <p>A curated newsletter on Innovation, banking & business transformation</p>
+            <form class="subscribe-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-heading">
+            <h1>
+                Let’s Explore Bold Ideas, Challenge Conventional Thinking, and Shape a
+                Future-Ready Direction Together
+            </h1>
+            <button>
+                <a href="https://calendly.com/innovosight/30min">Book a strategy call</a>
+            </button>
+        </div>
+        <div class="footer-bottom">
+            <div class="f-links">
+                <div class="logo">
+                    <img src="/icons/logo.svg" alt="" />
+                </div>
+
+                <a href="mailto:info@innovosight.com">info@innovosight.com</a>
+            </div>
+
+            <div class="f-copy-right">
+                <p>© 2026 Innovosight. All Rights Reserved</p>
+                <ul>
+                    <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="/terms-and-conditions.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
