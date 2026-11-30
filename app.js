@@ -72,25 +72,157 @@ blogVideos.forEach((video) => {
 });
 
 /* ===================== */
+/* YouTube Video Functionality */
+
+const youtubeVideos = document.querySelectorAll(".blogs-page .youtube-video");
+
+/* Extract YouTube Video ID */
+
+function getYouTubeId(url) {
+  try {
+    const parsedUrl = new URL(url);
+    const hostname = parsedUrl.hostname.replace(/^www\./, "");
+
+    let videoId = null;
+
+    // Short YouTube URL
+    if (hostname === "youtu.be") {
+      videoId = parsedUrl.pathname.split("/")[1];
+    }
+
+    // Standard YouTube URL
+    else if (hostname === "youtube.com" || hostname === "m.youtube.com") {
+      if (parsedUrl.pathname === "/watch") {
+        videoId = parsedUrl.searchParams.get("v");
+      } else if (
+        parsedUrl.pathname.startsWith("/embed/") ||
+        parsedUrl.pathname.startsWith("/shorts/") ||
+        parsedUrl.pathname.startsWith("/live/")
+      ) {
+        videoId = parsedUrl.pathname.split("/")[2];
+      }
+    }
+
+    return /^[a-zA-Z0-9_-]{11}$/.test(videoId || "") ? videoId : null;
+  } catch {
+    return null;
+  }
+}
+
+/* Stop YouTube Video */
+
+function stopYouTubeVideo(card) {
+  const iframe = card.querySelector("iframe");
+
+  if (iframe) {
+    iframe.remove();
+  }
+
+  card.classList.remove("is-playing");
+}
+
+/* Initialize YouTube Cards */
+
+youtubeVideos.forEach((card) => {
+  const videoUrl = card.dataset.video;
+  const videoId = getYouTubeId(videoUrl);
+
+  const thumbnail = card.querySelector(".video-thumbnail");
+  const playBtn = card.querySelector(".video-play");
+
+  if (!videoId) {
+    playBtn.disabled = true;
+    return;
+  }
+
+  /* Automatic YouTube Thumbnail */
+
+  const fallbackThumbnail = thumbnail.getAttribute("src");
+
+  const thumbnailUrls = [
+    `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
+    `https://i.ytimg.com/vi/${videoId}/sddefault.jpg`,
+    `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+  ];
+
+  let thumbnailIndex = 0;
+
+  function loadNextThumbnail() {
+    thumbnailIndex++;
+
+    if (thumbnailIndex < thumbnailUrls.length) {
+      thumbnail.src = thumbnailUrls[thumbnailIndex];
+    } else {
+      thumbnail.onerror = null;
+      thumbnail.onload = null;
+      thumbnail.src = fallbackThumbnail;
+    }
+  }
+
+  thumbnail.onerror = loadNextThumbnail;
+
+  thumbnail.onload = () => {
+    // Skip unavailable high-resolution placeholder images
+    if (thumbnail.naturalWidth <= 120) {
+      loadNextThumbnail();
+    }
+  };
+
+  thumbnail.src = thumbnailUrls[thumbnailIndex];
+
+  /* Play YouTube Video */
+
+  playBtn.addEventListener("click", () => {
+    // Stop other playing videos
+    youtubeVideos.forEach((otherCard) => {
+      stopYouTubeVideo(otherCard);
+    });
+
+    // Create YouTube iframe
+    const iframe = document.createElement("iframe");
+
+    iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
+
+    iframe.title = "YouTube video player";
+
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+    iframe.allowFullscreen = true;
+
+    card.appendChild(iframe);
+
+    card.classList.add("is-playing");
+  });
+});
+
+/* ===================== */
 /* Blog Category Filter */
 
 const filterBtns = document.querySelectorAll(".blogs-page .filter-btn");
+
 const blogCards = document.querySelectorAll(".blogs-page .b-elem");
 
 filterBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
-    // Remove active class from all buttons
+    /* Remove Active Category */
+
     filterBtns.forEach((item) => {
       item.classList.remove("active");
+      item.setAttribute("aria-pressed", "false");
     });
 
-    // Add active class to selected button
-    btn.classList.add("active");
+    /* Add Active Category */
 
-    // Get selected category
+    btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
+
     const selectedCategory = btn.dataset.filter;
 
-    // Filter blog and video cards
+    /* Filter Blog & Video Cards */
+
     blogCards.forEach((card) => {
       const cardCategory = card.dataset.category;
 
@@ -99,12 +231,13 @@ filterBtns.forEach((btn) => {
 
       card.hidden = !isVisible;
 
-      // Pause video if its card is hidden
-      if (!isVisible) {
-        const video = card.querySelector("video");
+      /* Stop Hidden Videos */
 
-        if (video) {
-          video.pause();
+      if (!isVisible) {
+        const youtubeCard = card.querySelector(".youtube-video");
+
+        if (youtubeCard) {
+          stopYouTubeVideo(youtubeCard);
         }
       }
     });
