@@ -1837,3 +1837,10 @@ footer {
     font-size: 12px;
   }
 }
+
+/* Dynamic Strapi content */
+.blog-content :is(h2,h3,p,ul,ol,blockquote) { margin-bottom: 20px; }
+.blog-content :is(ul,ol) { padding-left: 24px; }
+.blog-content img { max-width: 100%; height: auto; }
+.blog-content iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 20px; margin-bottom: 24px; }
+.blogs-elems > .posts-message { grid-column: 1 / -1; }

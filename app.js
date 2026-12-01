@@ -16,67 +16,15 @@ const hamburger = document.getElementById("hamburger");
 const menu = document.getElementById("mobileMenu");
 const overlay = document.getElementById("overlay");
 
-hamburger.addEventListener("click", () => {
+hamburger?.addEventListener("click", () => {
   menu.classList.toggle("active");
   overlay.classList.toggle("active");
 });
 
-overlay.addEventListener("click", () => {
+overlay?.addEventListener("click", () => {
   menu.classList.remove("active");
   overlay.classList.remove("active");
 });
-
-/* ===================== */
-/* Blog Video Functionality */
-
-const blogVideos = document.querySelectorAll(".blogs-page .blog-video");
-
-blogVideos.forEach((video) => {
-  const card = video.closest(".b-elem-top");
-  const playBtn = card.querySelector(".video-play");
-
-  // Play video on button click
-  playBtn.addEventListener("click", async () => {
-    try {
-      await video.play();
-    } catch (error) {
-      console.error("Video could not play:", error);
-    }
-  });
-
-  // When video starts playing
-  video.addEventListener("play", () => {
-    // Pause all other videos
-    blogVideos.forEach((otherVideo) => {
-      if (otherVideo !== video) {
-        otherVideo.pause();
-      }
-    });
-
-    video.controls = true;
-    card.classList.add("is-playing");
-  });
-
-  // When video is paused
-  video.addEventListener("pause", () => {
-    video.controls = false;
-    card.classList.remove("is-playing");
-  });
-
-  // When video ends
-  video.addEventListener("ended", () => {
-    video.controls = false;
-    video.currentTime = 0;
-    card.classList.remove("is-playing");
-  });
-});
-
-/* ===================== */
-/* YouTube Video Functionality */
-
-const youtubeVideos = document.querySelectorAll(".blogs-page .youtube-video");
-
-/* Extract YouTube Video ID */
 
 function getYouTubeId(url) {
   try {
@@ -121,125 +69,66 @@ function stopYouTubeVideo(card) {
   card.classList.remove("is-playing");
 }
 
-/* Initialize YouTube Cards */
-
-youtubeVideos.forEach((card) => {
-  const videoUrl = card.dataset.video;
-  const videoId = getYouTubeId(videoUrl);
-
-  const thumbnail = card.querySelector(".video-thumbnail");
-  const playBtn = card.querySelector(".video-play");
-
-  if (!videoId) {
-    playBtn.disabled = true;
-    return;
-  }
-
-  /* Automatic YouTube Thumbnail */
-
-  const fallbackThumbnail = thumbnail.getAttribute("src");
-
-  const thumbnailUrls = [
-    `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
-    `https://i.ytimg.com/vi/${videoId}/sddefault.jpg`,
-    `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
-  ];
-
-  let thumbnailIndex = 0;
-
-  function loadNextThumbnail() {
-    thumbnailIndex++;
-
-    if (thumbnailIndex < thumbnailUrls.length) {
-      thumbnail.src = thumbnailUrls[thumbnailIndex];
-    } else {
-      thumbnail.onerror = null;
-      thumbnail.onload = null;
-      thumbnail.src = fallbackThumbnail;
-    }
-  }
-
-  thumbnail.onerror = loadNextThumbnail;
-
-  thumbnail.onload = () => {
-    // Skip unavailable high-resolution placeholder images
-    if (thumbnail.naturalWidth <= 120) {
-      loadNextThumbnail();
-    }
-  };
-
-  thumbnail.src = thumbnailUrls[thumbnailIndex];
-
-  /* Play YouTube Video */
-
-  playBtn.addEventListener("click", () => {
-    // Stop other playing videos
-    youtubeVideos.forEach((otherCard) => {
-      stopYouTubeVideo(otherCard);
-    });
-
-    // Create YouTube iframe
-    const iframe = document.createElement("iframe");
-
-    iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
-
-    iframe.title = "YouTube video player";
-
-    iframe.allow =
-      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-
-    iframe.referrerPolicy = "strict-origin-when-cross-origin";
-
-    iframe.allowFullscreen = true;
-
-    card.appendChild(iframe);
-
-    card.classList.add("is-playing");
-  });
-});
-
-/* ===================== */
-/* Blog Category Filter */
-
-const filterBtns = document.querySelectorAll(".blogs-page .filter-btn");
-
-const blogCards = document.querySelectorAll(".blogs-page .b-elem");
-
-filterBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    /* Remove Active Category */
-
-    filterBtns.forEach((item) => {
-      item.classList.remove("active");
-      item.setAttribute("aria-pressed", "false");
-    });
-
-    /* Add Active Category */
-
-    btn.classList.add("active");
-    btn.setAttribute("aria-pressed", "true");
-
-    const selectedCategory = btn.dataset.filter;
-
-    /* Filter Blog & Video Cards */
-
-    blogCards.forEach((card) => {
-      const cardCategory = card.dataset.category;
-
-      const isVisible =
-        selectedCategory === "all" || selectedCategory === cardCategory;
-
-      card.hidden = !isVisible;
-
-      /* Stop Hidden Videos */
-
-      if (!isVisible) {
-        const youtubeCard = card.querySelector(".youtube-video");
-
-        if (youtubeCard) {
-          stopYouTubeVideo(youtubeCard);
-        }
-      }
+const STRAPI_URL = 'http://localhost:1337';
+const categoryNames = {banking:'Banking Innovation', ai:'Artificial Intelligence', design:'Design & Innovation'};
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function imageUrl(post) {
+  const url = post.thumbnail?.url;
+  if (url) { try { const parsed = new URL(url, STRAPI_URL); if (['http:','https:'].includes(parsed.protocol)) return parsed.href; } catch {} }
+  return './assets/b1.png';
+}
+function meta(post) {
+  const date = post.date ? new Date(post.date+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '';
+  return [date, post.readingTime && post.postType !== 'video' ? `${post.readingTime} min read` : ''].filter(Boolean).join(' | ');
+}
+function card(post, home) {
+  const video = post.postType === 'video';
+  const id = video ? getYouTubeId(post.youtubeUrl) : null;
+  const href = `./${video?'blog-video':'blog-detail'}.html?slug=${encodeURIComponent(post.slug)}`;
+  const img = id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : imageUrl(post);
+  return `<div class="b-elem" data-category="${esc(post.category)}"><div class="b-elem-top${video && !home ? ' youtube-video':''}" data-video="${esc(post.youtubeUrl)}"><img ${video?'class="video-thumbnail"':''} src="${esc(img)}" alt="${esc(post.title)}">${home?'':`<div class="blog-type"><img src="./icons/${video?'v-white':'blog'}.svg" alt=""><span>${video?'Video':'Blog'}</span></div>${video?'<button type="button" class="video-play" aria-label="Play video"><img src="./icons/v-red.svg" alt=""></button>':''}`}</div><div class="b-elem-bottom"><h4>${esc((categoryNames[post.category] || post.category || '').toUpperCase())}</h4><h3><a href="${esc(href)}">${esc(post.title)}</a></h3><span class="blog-meta">${esc(meta(post))}</span></div></div>`;
+}
+async function fetchPosts(params = {}) {
+  const posts = []; let page = 1; let pageCount;
+  do {
+    const query = new URLSearchParams({populate:'thumbnail',sort:'date:desc','pagination[page]':String(page),'pagination[pageSize]':'25',...params});
+    const response = await fetch(`${STRAPI_URL}/api/blogs?${query}`);
+    if (!response.ok) throw new Error(`Strapi HTTP ${response.status}`);
+    const result = await response.json(); posts.push(...result.data); pageCount = result.meta?.pagination?.pageCount || 1; page++;
+  } while(page <= pageCount);
+  return posts;
+}
+function initCards(grid) {
+  grid.querySelectorAll('.youtube-video').forEach(card => {
+    const id = getYouTubeId(card.dataset.video); const btn = card.querySelector('.video-play');
+    if (!id) { btn.disabled = true; return; }
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.youtube-video').forEach(stopYouTubeVideo);
+      const iframe = document.createElement('iframe'); iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`; iframe.title='YouTube video player'; iframe.allow='autoplay; encrypted-media; picture-in-picture'; iframe.allowFullscreen=true; iframe.referrerPolicy='strict-origin-when-cross-origin'; card.append(iframe); card.classList.add('is-playing');
     });
   });
-});
+}
+async function initPosts() {
+  const grid = document.querySelector('[data-posts]'); if (!grid) return;
+  const detail = document.querySelector('[data-detail]');
+  try {
+    let posts = await fetchPosts();
+    if (detail) {
+      const slug = new URLSearchParams(location.search).get('slug');
+      const post = posts.find(p => p.slug === slug && p.postType === detail.dataset.detail);
+      if (!post) throw new Error('Post not found');
+      document.title = `${post.title} | Innovosight`;
+      const hero = document.querySelector('.blog-detail-hero'); const id = getYouTubeId(post.youtubeUrl);
+      const image = id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : imageUrl(post);
+      hero.style.backgroundImage = `linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.1)),url(${JSON.stringify(image)})`;
+      hero.querySelector('.blog-detail-content').innerHTML = `<div class="blog-type"><img src="./icons/${post.postType==='video'?'v-white':'blog'}.svg" alt=""><span>${post.postType==='video'?'Video':'Blog'}</span></div><h1>${esc(post.title)}</h1><span class="blog-meta">${esc(meta(post))}</span>`;
+      if (post.content) { if (window.marked && window.DOMPurify) detail.innerHTML = DOMPurify.sanitize(marked.parse(post.content)); else detail.textContent = post.content; }
+      if (id && post.postType==='video') { const iframe = document.createElement('iframe'); iframe.src=`https://www.youtube.com/embed/${id}`; iframe.title=post.title; iframe.allowFullscreen=true; iframe.referrerPolicy='strict-origin-when-cross-origin'; detail.prepend(iframe); }
+      posts = posts.filter(p => p.slug !== slug && p.category === post.category).slice(0,3);
+    } else if (grid.dataset.posts==='home') posts = posts.filter(p=>p.featured).slice(0,3);
+    const render = category => { const visible = posts.filter(p=>category==='all'||p.category===category); grid.innerHTML=visible.length?visible.map(p=>card(p,grid.dataset.posts==='home')).join(''):'<p class="posts-message">No posts found.</p>'; initCards(grid); };
+    render('all');
+    const buttons = document.querySelectorAll('.filter-btn'); buttons.forEach(btn=>btn.addEventListener('click',()=>{buttons.forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});render(btn.dataset.filter);}));
+  } catch(error) { console.error(error); grid.innerHTML='<p class="posts-message">Unable to load posts. Check that Strapi is running.</p>'; if(detail) document.querySelector('.blog-detail-content h1').textContent='Unable to load post'; }
+}
+initPosts();
