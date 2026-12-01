@@ -568,6 +568,20 @@ button a {
   margin: 8px 0;
 }
 
+.b-elem-bottom h3 a {
+  display: inline;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.b-elem-bottom h3 a:hover {
+  color: var(--secondary-color);
+}
+
 .b-elem-bottom span {
   letter-spacing: -0.02em;
   font-size: 14px;
