@@ -872,8 +872,10 @@ button a {
   font-size: 24px;
   color: var(--primary-color);
   line-height: 160%;
-  letter-spacing: -2%;
+  letter-spacing: -0.02em;
   margin-top: 16px;
+  text-align: justify;
+   text-wrap: pretty;
 }
 
 .about-right h2 span {
@@ -1839,8 +1841,23 @@ footer {
 }
 
 /* Dynamic Strapi content */
-.blog-content :is(h2,h3,p,ul,ol,blockquote) { margin-bottom: 20px; }
-.blog-content :is(ul,ol) { padding-left: 24px; }
-.blog-content img { max-width: 100%; height: auto; }
-.blog-content iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 20px; margin-bottom: 24px; }
-.blogs-elems > .posts-message { grid-column: 1 / -1; }
+.blog-content :is(h2, h3, p, ul, ol, blockquote) {
+  margin-bottom: 20px;
+}
+.blog-content :is(ul, ol) {
+  padding-left: 24px;
+}
+.blog-content img {
+  max-width: 100%;
+  height: auto;
+}
+.blog-content iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+.blogs-elems > .posts-message {
+  grid-column: 1 / -1;
+}
