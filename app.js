@@ -85,7 +85,7 @@ function stopYouTubeVideo(card) {
    Strapi Configuration
 ======================================== */
 
-const STRAPI_URL = "http://localhost:1337";
+const STRAPI_URL = "https://cms.innovosight.com";
 
 const POSTS_PER_PAGE = 12;
 

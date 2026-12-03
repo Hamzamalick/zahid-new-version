@@ -591,9 +591,9 @@ button a {
   color: rgba(11, 18, 21, 0.6);
 }
 
-.blog-meta {
+/* .blog-meta {
   white-space: pre;
-}
+} */
 
 /* ===================== */
 /* Tablet */
@@ -655,9 +655,6 @@ button a {
     font-size: 14px;
   }
 
-  .blog-meta {
-    white-space: pre-wrap;
-  }
 }
 
 /* ===================== */
